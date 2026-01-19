@@ -43,26 +43,66 @@ class ReasoningEnvironment:
     def get_reward(self, problem, completion):
         return self.verifier.check(problem, completion)
 
-# Mocking the Training Loop
+# --- 3. The Missing Piece: The Agent ---
+class SimpleAgent:
+    """
+    A mock Language Model agent that generates solutions.
+    In reality, this would be a local LLM (e.g., DeepSeek-Math-7B).
+    """
+    def __init__(self):
+        self.knowledge = {
+            "15 + 27": [
+                "Thinking... 10+20=30, 5+7=12. Sum is 42. \\boxed{42}", # Correct
+                "It is clearly 40. \\boxed{40}", # Wrong
+                "Maybe 42?" # Format Error
+            ],
+            "10 * 5": ["50. \\boxed{50}", "55. \\boxed{55}"]
+        }
+    
+    def generate(self, problem):
+        """
+        Simulates sampling from the policy \pi_\theta(a|s).
+        Returns: solution_text, log_prob (mocked)
+        """
+        import random
+        # Default fallback for unknown problems
+        options = self.knowledge.get(problem, ["I don't know. \\boxed{0}"])
+        completion = random.choice(options)
+        return completion
+
+    def update(self, reward):
+        """
+        Mock update step (e.g., GRPO or PPO).
+        """
+        # In a real scenario: loss = -log_prob * reward
+        pass
+
+# --- 4. The Training Loop ---
 if __name__ == "__main__":
     env = ReasoningEnvironment()
+    agent = SimpleAgent()
     
-    # Correct Case
-    prob = "15 + 27"
-    response_good = "Let's think step by step. 10+20=30. 5+7=12. 30+12=42. The answer is \\boxed{42}."
-    reward_good = env.get_reward(prob, response_good)
-    print(f"Problem: {prob}")
-    print(f"Response: {response_good}")
-    print(f"Reward: {reward_good} (Verified)\n")
+    print(f"{'='*20} RLVR Training Loop Demo {'='*20}")
+    print("Goal: Optimize policy to maximize Verifiable Reward.\n")
     
-    # Incorrect Case
-    response_bad = "It is 40. \\boxed{40}"
-    reward_bad = env.get_reward(prob, response_bad)
-    print(f"Response: {response_bad}")
-    print(f"Reward: {reward_bad} (Verified)\n")
-    
-    # Format Error
-    response_ugly = "I think it is 42"
-    reward_ugly = env.get_reward(prob, response_ugly)
-    print(f"Response: {response_ugly}")
-    print(f"Reward: {reward_ugly} (Format Error)")
+    for episode in range(5):
+        # 1. Environment provides a problem (State)
+        problem = env.sample_problem()
+        
+        # 2. Agent generates a solution (Action)
+        # DeepSeek R1 Trick: This step is where 'Thinking' happens
+        solution = agent.generate(problem)
+        
+        # 3. Environment verifies the solution (Reward)
+        # Deterministic, Binary, Verifiable
+        reward = env.get_reward(problem, solution)
+        
+        # 4. Agent updates policy (Learning)
+        agent.update(reward)
+        
+        print(f"Ep {episode+1} | Problem: {problem.ljust(10)} | Reward: {reward: .1f} | Output: {solution[:40]}...")
+        
+    print(f"\n{'='*60}")
+    print("Key Takeaway: The Verifier provides the Ground Truth signal.")
+    print("RL optimizes the Agent to produce outputs satisfying the Verifier.")
+

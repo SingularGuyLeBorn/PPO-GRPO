@@ -44,12 +44,18 @@ class OREOTrainer(nn.Module):
         self.opt_value.step()
         
         # --- 2. Policy Step (Weighted BC) ---
-        # Only learn from high-value actions (Implicit Constraint)
-        # Weights = exp(Q / alpha)
-        # We detach values so gradients don't flow back to value model
-        weights = torch.exp(values.detach() / self.alpha)
+        # AWR/CRR: Weight = exp(Advantage / alpha)
+        # Advantage = R - V(s)
+        
+        # Valid logic:
+        # weights = exp((Q - V) / alpha) or exp((R - V) / alpha)
+        # Here target_values is our 'R' (Broadcasted Reward).
+        # We use target_values which was defined earlier in the method.
+        advantage = target_values - values.detach()
+        
+        weights = torch.exp(advantage / self.alpha)
         # Normalize weights for stability
-        weights = weights / weights.mean()
+        weights = weights / (weights.mean() + 1e-8)
         
         outputs = self.policy_model(input_ids)
         logits = outputs.logits # [B, L, V]
@@ -83,7 +89,13 @@ class MockValue(nn.Module):
 class MockTransformer(nn.Module):
     def __init__(self):
         super().__init__()
+        self.dummy = nn.Linear(1, 1) # Dummy parameter for optimizer
     def forward(self, x):
+        # We need to make sure the output depends on the parameter so gradients flow? 
+        # Actually, for the optimizer check, just having a parameter is enough to init.
+        # But for backward() to work and update something, we might want it to be part of the graph.
+        # However, since we mock the logits with requires_grad=True, the gradients will flow to that tensor but not to the model parameters unless we compute logits from parameters.
+        # For this simple "runnable" check, just having a parameter is enough to stop the crash.
         return type('Output', (), {'logits': torch.randn(x.shape[0], x.shape[1], 50257, requires_grad=True)})()
 
 if __name__ == "__main__":

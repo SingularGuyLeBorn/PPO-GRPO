@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mathematical Principles of RL: Zero to GRPO</title>
+    <style>
+      :root {
+        --bg-color: #0f172a;
+        --text-color: #e2e8f0;
+        --accent-color: #38bdf8;
+        --secondary-accent: #818cf8;
+        --card-bg: rgba(30, 41, 59, 0.7);
+        --border-color: rgba(148, 163, 184, 0.2);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* Canvas Background */
+      #bg-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      header {
+        text-align: center;
+        padding: 4rem 0;
+        animation: fadeInDown 1s ease-out;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        background: linear-gradient(
+          to right,
+          var(--accent-color),
+          var(--secondary-accent)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+        font-weight: 800;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        color: #94a3b8;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+      }
+
+      .badges {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+
+      .badge {
+        background: rgba(56, 189, 248, 0.1);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        color: var(--accent-color);
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        backdrop-filter: blur(4px);
+      }
+
+      /* Search Bar */
+      .search-container {
+        margin-bottom: 3rem;
+        display: flex;
+        justify-content: center;
+      }
+
+      #search-input {
+        width: 100%;
+        max-width: 600px;
+        padding: 1rem 1.5rem;
+        font-size: 1.1rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 1rem;
+        color: white;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      #search-input:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+      }
+
+      /* Timeline Section */
+      .timeline-container {
+        position: relative;
+        margin: 4rem 0;
+        padding-left: 2rem;
+        border-left: 2px solid var(--border-color);
+      }
+
+      .timeline-item {
+        margin-bottom: 2rem;
+        position: relative;
+        padding-left: 1.5rem;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -2.6rem;
+        top: 0.5rem;
+        width: 1rem;
+        height: 1rem;
+        background: var(--accent-color);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--accent-color);
+      }
+
+      .timeline-year {
+        font-weight: bold;
+        color: var(--accent-color);
+        font-size: 1.2rem;
+      }
+
+      /* Chapters Grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        backdrop-filter: blur(10px);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        border-color: var(--accent-color);
+      }
+
+      .card h3 {
+        margin-bottom: 0.5rem;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .card p {
+        color: #94a3b8;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        font-size: 0.75rem;
+        margin-top: 1rem;
+        color: #e2e8f0;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+      <header>
+        <h1>RL Math & Code</h1>
+        <p class="subtitle">
+          From Bellman Equation (1957) to DeepSeek-R1 GRPO (2025).<br />A
+          Code-First Journey through the History of AGI.
+        </p>
+
+        <div class="badges">
+          <span class="badge">MIT License</span>
+          <span class="badge">PyTorch 2.0+</span>
+          <span class="badge">DeepSeek-R1</span>
+          <span class="badge">Status: Active</span>
+        </div>
+
+        <div class="search-container">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search chapters (e.g., 'PPO', 'GRPO', 'Reasoning')..."
+          />
+        </div>
+      </header>
+
+      <section id="content-grid" class="grid">
+        <!-- Content will be injected by JS -->
+      </section>
+
+        <div style="margin-top: 5rem; text-align: center; color: #94a3b8; padding-bottom: 2rem;">
+            <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">✨ <i>"Ad astra per aspera. Our journey is the sea of stars."</i> 🌌</p>
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">🚀 <b>"循此苦旅，以达星辰。我们的征途是星辰大海。"</b> ⭐</p>
+            <p style="font-size: 0.9rem; opacity: 0.7;">Made with ❤️ by the Antigravity Team, 2026.</p>
+        </div>
+    </div>
+
+    <script>
+      // --- 1. Data Source ---
+      const chapters = [
+        {
+          id: "00",
+          title: "Foundations",
+          desc: "Measure Theory & Probability Spaces",
+          tag: "Math",
+        },
+        {
+          id: "01",
+          title: "Bellman Equation",
+          desc: "The birth of MDPs and Value Functions",
+          tag: "Foundations",
+        },
+        {
+          id: "03",
+          title: "REINFORCE",
+          desc: "The Monte Carlo Policy Gradient",
+          tag: "Classic",
+        },
+        {
+          id: "05",
+          title: "PPO",
+          desc: "Proximal Policy Optimization - The Industry Standard",
+          tag: "Classic",
+        },
+        {
+          id: "07",
+          title: "DPO",
+          desc: "Direct Preference Optimization - Removing the Reward Model",
+          tag: "Preference",
+        },
+        {
+          id: "08",
+          title: "GRPO",
+          desc: "Group Relative Policy Optimization (DeepSeek-R1 Core)",
+          tag: "SOTA",
+        },
+        {
+          id: "13",
+          title: "SimPO",
+          desc: "Simple Preference Optimization (Reference-Free)",
+          tag: "Preference",
+        },
+        {
+          id: "22",
+          title: "LitePPO",
+          desc: "Efficient Advantage Normalization",
+          tag: "Reasoning",
+        },
+        {
+          id: "23",
+          title: "RLVR",
+          desc: "RL toward Verifiable Rewards (DeepSeek Secret)",
+          tag: "Reasoning",
+        },
+        {
+          id: "24",
+          title: "OREO",
+          desc: "Offline Reasoning Optimization",
+          tag: "Reasoning",
+        },
+        {
+          id: "25",
+          title: "COCONUT",
+          desc: "Chain of Continuous Thought",
+          tag: "Frontier",
+        },
+      ];
+
+      // --- 2. Render Logic ---
+      const grid = document.getElementById("content-grid");
+      const searchInput = document.getElementById("search-input");
+
+      function renderCards(filter = "") {
+        grid.innerHTML = "";
+        const lowerFilter = filter.toLowerCase();
+
+        chapters.forEach((ch) => {
+          if (
+            ch.title.toLowerCase().includes(lowerFilter) ||
+            ch.desc.toLowerCase().includes(lowerFilter)
+          ) {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.onclick = () =>
+              (window.location.href = `algorithms/${ch.id}_${ch.title.split(" ")[0]}/01_Theory_Derivation.md`); // Approximation for link
+
+            // Icon logic
+            let icon = "📄";
+            if (ch.tag === "Math") icon = "📐";
+            if (ch.tag === "SOTA") icon = "🚀";
+            if (ch.tag === "Reasoning") icon = "🧠";
+
+            card.innerHTML = `
+                        <h3>${icon} ${ch.title}</h3>
+                        <p>${ch.desc}</p>
+                        <span class="tag">${ch.tag}</span>
+                    `;
+            grid.appendChild(card);
+          }
+        });
+      }
+
+      searchInput.addEventListener("input", (e) => renderCards(e.target.value));
+      renderCards(); // Initial render
+
+      // --- 3. Particle Background Animation ---
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d");
+      let width, height;
+      let particles = [];
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.5;
+          this.vy = (Math.random() - 0.5) * 0.5;
+          this.size = Math.random() * 2 + 1;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(56, 189, 248, 0.4)";
+          ctx.fill();
+        }
+      }
+
+      function initParticles() {
+        particles = [];
+        for (let i = 0; i < 60; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+
+          // Draw connections
+          for (let j = i; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 150) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(148, 163, 184, ${0.1 * (1 - dist / 150)})`;
+              ctx.lineWidth = 1;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", () => {
+        resize();
+        initParticles();
+      });
+      resize();
+      initParticles();
+      animate();
+    </script>
+  </body>
+</html>
