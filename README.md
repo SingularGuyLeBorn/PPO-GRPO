@@ -1,106 +1,122 @@
 # 强化学习的数学原理 - 从贝尔曼方程到 GRPO
-# Mathematical Principles of Reinforcement Learning - From Bellman Equation to GRPO
+# Mathematical Principles of Reinforcement Learning: From Bellman Equation to GRPO
+
+<div align="center">
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-blue)
-![Status](https://img.shields.io/badge/status-active-green)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-red)
+![Status](https://img.shields.io/badge/Status-Active-success)
+![DeepSeek](https://img.shields.io/badge/DeepSeek-R1-purple)
+![LLM](https://img.shields.io/badge/LLM-Alignment-orange)
+![RL](https://img.shields.io/badge/Task-Reinforcement_Learning-green)
+![Math](https://img.shields.io/badge/Focus-Math_Derivation-lightgrey)
+![Documentation](https://img.shields.io/badge/Docs-Bilingual-yellow)
+![Love](https://img.shields.io/badge/Made_with-Love-pink)
 
-## 0. 概览 (Overview)
-
-本项目致力于构建一个**全面、深入且代码优先 (Code-First)** 的 LLM 强化学习知识库。从最基础的测度论和各种 RL 算法，一直延伸到 DeepSeek、NVIDIA 等业界最前沿的对齐技术。
-
-**核心原则**:
-1.  **Code-First**: 每一个数学公式都有对应的 Python 代码实现。
-2.  **No Hand-Waving**: 对核心定理提供详尽的数学推导，不跳过关键步骤。
-3.  **Modern**: 覆盖 2024-2025 年最新的 LLM Alignment 算法 (GRPO, KTO, SimPO)。
-4.  **Structured**: 每个算法章节均包含标准的 4 部分内容：
-    *   `01_Theory_Derivation.md`: 详尽的数学推导。
-    *   `02_Implementation.py`: 极简的 Torch 核心代码实现。
-    *   `03_Theory_Practice_Link.md`: 理论与代码的逐行映射解析。
-    *   `04_Content.ipynb`: 交互式可视化与实验。
+</div>
 
 ---
 
-## 1. 目录 (Table of Contents)
+## 📅 序言：站在 2026 回望 (Motivation)
 
-### 第一部分：基础理论 (Foundations)
-- [第0章: 测度论与概率空间](./algorithms/00_Foundations/01_Theory_Derivation.md) (Measure Theory)
-- [第1章: 贝尔曼方程与MDP](./algorithms/01_Bellman_Equation/01_Theory_Derivation.md) (Bellman Equation)
-- [第2章: 策略梯度定理](./algorithms/02_Policy_Gradient/01_Theory_Derivation.md) (Policy Gradient Theorem)
+> "The explosion of Post-Training RL in 2025 has settled into the bedrock of history."
 
-### 第二部分：经典算法 (Classic RL)
-- [第3章: REINFORCE (Monte Carlo PG)](./algorithms/03_Classic_REINFORCE/01_Theory_Derivation.md)
-- [第4章: TRPO (Trust Region Policy Optimization)](./algorithms/04_TRPO/01_Theory_Derivation.md)
-- [第5章: PPO (Proximal Policy Optimization)](./algorithms/05_PPO/01_Theory_Derivation.md)
-- [第6章: Actor-Critic (A2C/A3C)](./algorithms/06_Actor_Critic/01_Theory_Derivation.md)
+随着 2025 年的落幕，由 **DeepSeek R1** 带火的大模型后训练 (Post-Training) 狂潮已逐渐沉淀为业界的共识。站在 2026 年的开端回望过去这一年，我们见证了强化学习 (RL) 从“炼丹术”蜕变为大模型逻辑推理的“发动机”。这也许多年后会被视为 AGI 诞生的前夜。
 
-### 第三部分：偏好优化 (Preference Optimization)
-- [第7章: DPO (Direct Preference Optimization)](./algorithms/07_DPO/01_Theory_Derivation.md)
-- [第14章: IPO (Identity Preference Optimization)](./algorithms/14_IPO/01_Theory_Derivation.md) - *防止 DPO 过拟合*
-- [第13章: SimPO (Simple Preference Optimization)](./algorithms/13_SimPO/01_Theory_Derivation.md) - *无 Reference 高效训练*
-- [第11章: ORPO (Odds Ratio Preference Optimization)](./algorithms/11_ORPO/01_Theory_Derivation.md) - *无 Reference 一阶段对齐*
-- [第15章: KTO (Kahneman-Tversky Optimization)](./algorithms/15_KTO/01_Theory_Derivation.md) - *非成对 (Unpaired) 数据利用*
-- [第20章: RLHF Pipeline (PPO Implementation)](./algorithms/20_RLHF_Pipeline/01_Theory_Derivation.md) - *工业界标准流水线*
+本项目旨在以 **代码优先 (Code-First)** 的视角，对这一波澜壮阔的技术演进做一个浅显但系统的总结。从最古老的贝尔曼方程，到 2025 年巅峰的 GRPO 与 Scaling Laws，我们试图用数学的语言，记录下人类智慧闪耀的瞬间。
 
-### 第四部分：组相对优化 (Group Relative Optimization)
-*DeepSeek & Qwen Advanced Alignments*
-- [第8章: GRPO (Group Relative Policy Optimization)](./algorithms/08_GRPO/01_Theory_Derivation.md) - *DeepSeek-Math / R1 核心科技*
-- [第9章: DAPO (Decoupled Advantage Policy Optimization)](./algorithms/09_DAPO/01_Theory_Derivation.md)
-- [第10章: GSPO (Group Score Policy Optimization)](./algorithms/10_GSPO/01_Theory_Derivation.md)
-- [第12章: RLOO (Reinforce Leave-One-Out)](./algorithms/12_RLOO/01_Theory_Derivation.md) - *GRPO 的强力 Baseline*
-- [第16章: GMPO (Geometric Mean Policy Optimization)](./algorithms/16_GMPO/01_Theory_Derivation.md) - *使用几何平均基线*
+As the curtain falls on 2025, the explosion of **Post-Training RL**, ignited by **DeepSeek R1**, has settled into the bedrock of the industry. Standing at the dawn of 2026 and looking back, we witnessed the metamorphosis of Reinforcement Learning (RL) from "Alchemy" into the "Engine" of LLM logical reasoning. This era might well be remembered as the eve of AGI.
 
-### 第五部分：前沿探索 (Advanced Frontiers)
-- [第17章: GDPO / SteerLM (Guided Distribution)](./algorithms/17_GDPO/01_Theory_Derivation.md) - *NVIDIA 多维属性引导*
-- [第18章: GHPO (Guided Hybrid Policy Optimization)](./algorithms/18_GHPO/01_Theory_Derivation.md) - *混合 SFT Loss 防止遗忘*
-- [第19章: JustRL / LIMA (Minimalist Alignment)](./algorithms/19_JustRL/01_Theory_Derivation.md) - *极简主义对齐哲学*
-- [第21章: RL Scaling Laws (The Art of Scaling)](./algorithms/21_RL_Scaling/01_Theory_Derivation.md) - *Meta 2025 缩放定律*
-
-### 特别篇：横向对比 (Comparisons)
-- [GRPO 家族全家桶对比](./algorithms/08_GRPO/GRPO_Family_Comparison.md)
-- [DPO 家族全家桶对比](./algorithms/99_Family_Comparisons/DPO_Family.md)
+This project aims to provide a systematical summary of this magnificent technological evolution from a **Code-First** perspective. From the ancient Bellman Equation to the pinnacle of GRPO and Scaling Laws in 2025, we attempt to record these moments of human brilliance in the language of mathematics.
 
 ---
 
-## 2. 快速开始 (Usage)
+## 📚 目录 (Table of Contents)
 
-### 2.1 环境配置 (使用 uv - 推荐)
-本项目推荐使用 [uv](https://github.com/astral-sh/uv) 进行极速环境配置。
+### 第一部分：基础理论 (Part I: Foundations)
+- [**第0章: 测度论与概率空间 (Measure Theory)**](./algorithms/00_Foundations/01_Theory_Derivation.md)
+- [**第1章: 贝尔曼方程与MDP (Bellman Equation)**](./algorithms/01_Bellman_Equation/01_Theory_Derivation.md)
+- [**第2章: 策略梯度定理 (Policy Gradient Theorem)**](./algorithms/02_Policy_Gradient/01_Theory_Derivation.md)
+
+### 第二部分：经典算法 (Part II: Classic RL)
+- [**第3章: REINFORCE**](./algorithms/03_Classic_REINFORCE/01_Theory_Derivation.md) - *The Monte Carlo PG*
+- [**第4章: TRPO**](./algorithms/04_TRPO/01_Theory_Derivation.md) - *Trust Region Policy Optimization*
+- [**第5章: PPO**](./algorithms/05_PPO/01_Theory_Derivation.md) - *Proximal Policy Optimization*
+- [**第6章: Actor-Critic**](./algorithms/06_Actor_Critic/01_Theory_Derivation.md) - *Variance Reduction*
+
+### 第三部分：偏好优化 (Part III: Preference Optimization)
+- [**第7章: DPO**](./algorithms/07_DPO/01_Theory_Derivation.md) - *Direct Preference Optimization*
+- [**第14章: IPO**](./algorithms/14_IPO/01_Theory_Derivation.md) - *Identity PO (Regression)*
+- [**第13章: SimPO**](./algorithms/13_SimPO/01_Theory_Derivation.md) - *Reference-Free Efficient Training*
+- [**第11章: ORPO**](./algorithms/11_ORPO/01_Theory_Derivation.md) - *Odds Ratio PO*
+- [**第15章: KTO**](./algorithms/15_KTO/01_Theory_Derivation.md) - *Unpaired Data Optimization*
+- [**第20章: RLHF Pipeline**](./algorithms/20_RLHF_Pipeline/01_Theory_Derivation.md) - *Industry Standard PPO*
+
+### 第四部分：组相对优化 (Part IV: Group Relative Optimization)
+*The DeepSeek & Qwen Paradigm*
+- [**第8章: GRPO**](./algorithms/08_GRPO/01_Theory_Derivation.md) - *DeepSeek-Math Core*
+- [**第9章: DAPO**](./algorithms/09_DAPO/01_Theory_Derivation.md) - *Decoupled Advantage*
+- [**第10章: GSPO**](./algorithms/10_GSPO/01_Theory_Derivation.md) - *Group Sequence PO*
+- [**第12章: RLOO**](./algorithms/12_RLOO/01_Theory_Derivation.md) - *REINFORCE Leave-One-Out*
+- [**第16章: GMPO**](./algorithms/16_GMPO/01_Theory_Derivation.md) - *Geometric Mean Baseline*
+
+### 第五部分：前沿探索 (Part V: Frontiers of 2026)
+- [**第17章: GDPO / SteerLM**](./algorithms/17_GDPO/01_Theory_Derivation.md) - *Attribute Steering*
+- [**第18章: GHPO**](./algorithms/18_GHPO/01_Theory_Derivation.md) - *Hybrid SFT-RL*
+- [**第19章: JustRL**](./algorithms/19_JustRL/01_Theory_Derivation.md) - *Minimalist Recipe (2512.16649)*
+- [**第21章: RL Scaling Laws**](./algorithms/21_RL_Scaling/01_Theory_Derivation.md) - *Meta 2025 The Art of Scaling*
+
+---
+
+## 🚀 快速开始 (Quick Start)
+
+### 环境配置 (Using uv)
+We recommend using **uv** for lightning-fast setup.
 
 ```bash
-# 1. 安装 uv (Windows)
+# 1. Install uv
 powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 
-# 2. 创建虚拟环境
+# 2. Create Virtual Env
 uv venv .venv
 
-# 3. 激活环境 (Windows Powershell)
+# 3. Activate (Windows)
 .venv\Scripts\activate
 
-# 4. 安装依赖 (极速模式)
+# 4. Install Dependencies
 uv pip install -r requirements.txt
 ```
 
-### 2.2 传统 pip 配置
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-### 2.2 运行示例
-每个章节目录下都有独立的 `02_Implementation.py`，可以直接运行：
+### 运行示例 (Run Examples)
+每个章节均包含标准的 **4-File Structure**：
+Each chapter follows a standard 4-file structure:
+1. `01_Theory_Derivation.md` (Math/数学)
+2. `02_Implementation.py` (Code/代码)
+3. `03_Theory_Practice_Link.md` (Correlation/映射)
+4. `04_Content.ipynb` (Visualization/交互)
 
 ```bash
-# 运行 GRPO 示例
+# Example: Run GRPO Implementation
 python algorithms/08_GRPO/02_Implementation.py
 
-# 运行 PPO 示例
+# Example: Run PPO Implementation
 python algorithms/05_PPO/02_Implementation.py
 ```
 
 ---
 
-## 3. 致谢 (Acknowledgement)
+## ✨ 结语 (Epilogue)
 
-感谢 DeepMind, OpenAI, DeepSeek, NVIDIA, Alibaba Qwen 等团队开源的优秀论文与代码。本项目站在巨人的肩膀上，旨在让这些复杂的数学原理更加平易近人。
+数学是宇宙的通用语言，而代码是这门语言的载体。
+希望这个仓库能成为你探索 AGI 的一块垫脚石。
+
+> **"Ad astra per aspera. Our journey is the sea of stars."**
+>
+> **"循此苦旅，以达星辰。我们的征途是星辰大海。"**
+
+---
+
+<div align="center">
+    Made with ❤️ by the Antigravity Team, 2026.
+</div>
