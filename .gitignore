@@ -1,23 +1,29 @@
-# Python
+# Basics
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Jupyter
-.ipynb_checkpoints/
-
-# VS Code
-.vscode/
-
-# OS
-Thumbs.db
-Desktop.ini
-.DS_Store
+*.ipynb_checkpoints/
 
 # Virtual Env
+.venv/
 venv/
 env/
 .env
 
+# Tools
+.vscode/
+.idea/
+.DS_Store
+
+# Artifacts
+wandb/
+runs/
+*.log
+*.png
+*.jpg
+*.jpeg
+*.pdf
+!papers/*.pdf
+
 # Project specific
-*.tmp
+tmp/
