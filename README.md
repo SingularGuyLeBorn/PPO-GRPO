@@ -64,9 +64,27 @@
 
 ## 2. 快速开始 (Usage)
 
-### 2.1 环境配置
+### 2.1 环境配置 (使用 uv - 推荐)
+本项目推荐使用 [uv](https://github.com/astral-sh/uv) 进行极速环境配置。
+
 ```bash
-git clone https://github.com/your-repo/rl-encyclopedia.git
+# 1. 安装 uv (Windows)
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# 2. 创建虚拟环境
+uv venv .venv
+
+# 3. 激活环境 (Windows Powershell)
+.venv\Scripts\activate
+
+# 4. 安装依赖 (极速模式)
+uv pip install -r requirements.txt
+```
+
+### 2.2 传统 pip 配置
+```bash
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
