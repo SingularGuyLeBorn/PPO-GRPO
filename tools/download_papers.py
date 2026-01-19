@@ -19,16 +19,18 @@ PAPERS = {
     "ORPO": ("2403.07691", "algorithms/11_ORPO/papers"),
     "SimPO": ("2405.14734", "algorithms/13_SimPO/papers"),
     "DeepSeekMath (GRPO)": ("2402.03300", "algorithms/08_GRPO/papers"), 
-    "JustRL (Simple Recipe)": ("2512.16649", "algorithms/19_JustRL/papers"), # Corrected from LIMA
-    "LIMA (Less Is More)": ("2305.11206", "algorithms/19_JustRL/papers"), # Keep LIMA as reference if needed, or remove. Let's keep it but rename key.
-    "SteerLM (Attribute)": ("2310.10696", "algorithms/17_GDPO/papers"), # Kept as related
-    "GDPO (Group-Decoupled)": ("2601.05242", "algorithms/17_GDPO/papers"), # NEW GDPO Jan 2026
+    "JustRL (Simple Recipe)": ("2512.16649", "algorithms/19_JustRL/papers"),
+    "LIMA (Less Is More)": ("2305.11206", "algorithms/19_JustRL/papers"),
+    "SteerLM (Attribute)": ("2310.10696", "algorithms/17_GDPO/papers"),
+    "GDPO (Group-Decoupled)": ("2601.05242", "algorithms/17_GDPO/papers"),
     "A2C": ("1602.01783", "algorithms/06_Actor_Critic/papers"),
     "REINFORCE": ("1807.04077", "algorithms/03_Classic_REINFORCE/papers"),
-    
-    # NEWLY ADDED
     "RLOO (BackToBasics)": ("2402.14740", "algorithms/12_RLOO/papers"),
-    "GSPO (Qwen)": ("2507.18071", "algorithms/10_GSPO/papers"), # Folder 10 is GSPO based on context
+    "GSPO (Qwen)": ("2507.18071", "algorithms/10_GSPO/papers"),
+    "LitePPO": ("2508.08221", "algorithms/22_LitePPO/papers"),
+    "RLVR (DeepSeek R1)": ("2501.12948", "algorithms/23_RLVR/papers"),
+    "OREO": ("2412.16145", "algorithms/24_OREO/papers"),
+    "COCONUT": ("2412.19379", "algorithms/25_COCONUT/papers"),
 }
 
 # Creating dummy content for papers that might not be easily downloadable or don't have ArXiv ID
