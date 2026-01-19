@@ -70,6 +70,8 @@ This project aims to provide a systematical summary of this magnificent technolo
 ### 第六部分：推理时代 (Part VI: The Reasoning Era 2025-2026)
 - [**第22章: LitePPO**](./algorithms/22_LitePPO/01_Theory_Derivation.md) - *Efficient Advantage Norm (Tricks or Traps)*
 - [**第23章: RLVR (Reinforcement Learning from Verifiable Rewards)**](./algorithms/23_RLVR/01_Theory_Derivation.md) - *The Secret of DeepSeek R1*
+- [**第24章: OREO (Offline Reasoning Optimization)**](./algorithms/24_OREO/01_Theory_Derivation.md) - *Solving Sparse Rewards*
+- [**第25章: COCONUT (Chain of Continuous Thought)**](./algorithms/25_COCONUT/01_Theory_Derivation.md) - *Latent Space Reasoning*
 
 ---
 
